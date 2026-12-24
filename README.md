@@ -1,0 +1,11 @@
+# República Soberana e Indivisible de Zueste — Portal Oficial
+
+Portal web e instalable (PWA) de la **República Soberana e Indivisible de Zueste**:
+
+- **Constitución Política Suprema** (26 artículos oficiales + 2 reformas constituyentes, buscador, filtros, firmas manuscritas y PDF oficial).
+- **Anuncios y Comunicados Oficiales** (publicar, editar, fijar, filtrar, abrir como pergamino imprimible y exportar/importar JSON).
+- **Himno Nacional de Guerra** (*«El último estandarte»* — reproductor continuo fijo, letra sincronizada, respaldo ceremonial a 60 BPM y carga de archivo MP3/WAV).
+- **Decretos y Cartas Oficiales** (5 documentos en pergamino con sello oficial e impresión a PDF).
+- **Gobierno y Funcionarios** y **Herramientas Ciudadanas** (Banco del Peso Suestiano y Libro de Delitos y Sanciones).
+
+> Nota: Para que los anuncios y el archivo MP3 se sincronicen automáticamente entre todos los dispositivos, se puede integrar una base de datos gratuita (por ejemplo Firebase o Supabase) o subir el archivo `assets/el-ultimo-estandarte.mp3` al repositorio.

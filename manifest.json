@@ -1,0 +1,26 @@
+{
+  "name": "República Soberana e Indivisible de Zueste",
+  "short_name": "Zueste",
+  "description": "Portal oficial, Constitución Política Suprema, archivo de decretos y Himno Nacional de Guerra de la República de Zueste.",
+  "lang": "es-CO",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1b2e",
+  "theme_color": "#0f1b2e",
+  "categories": ["entertainment", "government", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

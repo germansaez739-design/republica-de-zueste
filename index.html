@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1b2e" />
+  <meta name="description" content="Portal oficial de la República Soberana e Indivisible de Zueste: Constitución Política Suprema, gabinete de gobierno, decretos oficiales, Peso Suestiano e Himno Nacional de Guerra." />
+  <title>República Soberana e Indivisible de Zueste — Portal Oficial</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Franja permanente de Estado de Guerra -->
+  <div class="war-banner" role="alert">
+    <div class="war-banner-inner">
+      <span><strong>Alerta Nacional:</strong> Estado de Guerra contra los perros por ofensa a la patria y agresión al Presi Zeus.</span>
+      <button type="button" class="war-banner-btn" id="banner-play-hymn">Reproducir Himno de Guerra</button>
+    </div>
+  </div>
+
+  <!-- Encabezado y navegación -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-nav="inicio" aria-label="Ir al inicio">
+        <img src="./assets/escudo-zueste.jpg" alt="Escudo oficial de la República de Zueste" class="brand-crest" />
+        <div class="brand-text">
+          <span class="brand-title">REPÚBLICA DE ZUESTE</span>
+          <span class="brand-sub">Portal Oficial y Carta Magna</span>
+        </div>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Secciones principales">
+        <button type="button" class="nav-tab active" data-nav="inicio">Inicio</button>
+        <button type="button" class="nav-tab" data-nav="anuncios">Anuncios</button>
+        <button type="button" class="nav-tab" data-nav="constitucion">Constitución</button>
+        <button type="button" class="nav-tab" data-nav="himno">Himno de Guerra</button>
+        <button type="button" class="nav-tab" data-nav="documentos">Decretos y Cartas</button>
+        <button type="button" class="nav-tab" data-nav="gobierno">Gobierno</button>
+        <button type="button" class="nav-tab" data-nav="herramientas">Herramientas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- ========== INICIO ========== -->
+    <section class="view-panel active" id="view-inicio" aria-labelledby="hero-heading">
+      <div class="hero">
+        <div>
+          <div class="hero-kicker">Portal Soberano · Nación de Zueste</div>
+          <h1 id="hero-heading">República Soberana e Indivisible de Zueste</h1>
+          <p class="hero-motto">«Orden, Pulcritud y Obediencia Inmediata al Llamado Presidencial»</p>
+          <p class="hero-desc">
+            Sede oficial administrativa, constitucional y documental del Estado. Consulte la Constitución Política Suprema, el alto mando del gobierno, los decretos emitidos bajo el Estado de Guerra Nacional, el registro del Peso Suestiano y el Himno Nacional de Guerra.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-gold" data-nav="anuncios">Publicar Anuncio</button>
+            <button type="button" class="btn btn-outline-light" data-nav="constitucion">Consultar Constitución</button>
+            <button type="button" class="btn btn-outline-light" id="hero-play-btn">Escuchar Himno</button>
+            <button type="button" class="btn btn-outline-light" id="install-pwa-btn" hidden>Instalar App</button>
+          </div>
+        </div>
+        <div class="hero-emblem-wrap">
+          <img src="./assets/escudo-zueste.jpg" alt="Escudo Nacional de la República Soberana e Indivisible de Zueste" class="hero-emblem" />
+          <span class="hero-emblem-caption">Escudo Oficial de Estado</span>
+        </div>
+      </div>
+
+      <div class="metrics-grid" aria-label="Indicadores oficiales">
+        <div class="metric-card">
+          <div class="metric-value">26 + 2</div>
+          <div class="metric-label">Artículos y reformas</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" id="metric-announcements">2</div>
+          <div class="metric-label">Anuncios publicados</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">5</div>
+          <div class="metric-label">Decretos y cartas</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">2:40</div>
+          <div class="metric-label">Himno Nacional de Guerra</div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <article class="war-dispatch-card">
+          <span class="dispatch-stamp">Proclama Activa · 10 Dic 2026</span>
+          <h3>Estado de Guerra Nacional contra los Perros</h3>
+          <p>
+            Tras reunión previa del alto mando, el Ministerio de Defensa Nacional ha declarado formalmente el estado de guerra en todo el territorio soberano por ofensa directa a la patria y agresión contra el Señor Presidente, <strong>Presi Zeus</strong>.
+          </p>
+          <p>
+            Se ordena estado de alerta, vigilancia y obediencia inmediata. Antes de iniciar cualquier reunión nacional deberá reproducirse obligatoriamente el himno marcial <em>«El último estandarte»</em>.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-crimson" id="open-war-declaration-btn">Leer Declaración Formal</button>
+            <button type="button" class="btn btn-ghost" id="open-hymn-decree-btn">Ver Decreto del Himno</button>
+          </div>
+        </article>
+
+        <aside class="quick-links-card">
+          <h3>Accesos del Despacho</h3>
+          <button type="button" class="quick-link-item" data-nav="anuncios">
+            <div>
+              <strong>Tablero y Publicación de Anuncios</strong>
+              <span>Emite alertas, convocatorias o proclamas oficiales</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="quick-link-item" data-nav="constitucion">
+            <div>
+              <strong>Constitución Política Suprema</strong>
+              <span>Consulta y filtra las leyes y sanciones vigentes</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="quick-link-item" data-nav="himno">
+            <div>
+              <strong>Reproductor del Himno Nacional</strong>
+              <span>Letra sincronizada y carga de archivo MP3/WAV</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="quick-link-item" data-nav="herramientas">
+            <div>
+              <strong>Peso Suestiano y Delitos</strong>
+              <span>Tarifario oficial, monedero y libro de sanciones</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </button>
+        </aside>
+      </div>
+
+      <div class="home-latest-wrap">
+        <div class="section-head" style="margin-top: 1.75rem; margin-bottom: 1rem;">
+          <div>
+            <h2 style="font-size: 1.25rem;">Últimos Anuncios del País</h2>
+            <p>Comunicados fijados y recientes emitidos por el gobierno de Zueste.</p>
+          </div>
+          <button type="button" class="btn btn-navy" data-nav="anuncios" style="padding: 0.48rem 0.9rem; font-size: 0.8rem;">Publicar o ver todos</button>
+        </div>
+        <div class="announcements-grid" id="home-announcements-preview"></div>
+      </div>
+    </section>
+
+    <!-- ========== ANUNCIOS OFICIALES ========== -->
+    <section class="view-panel" id="view-anuncios" aria-labelledby="anuncios-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="anuncios-heading">Anuncios y Comunicados Oficiales</h2>
+          <p>Publica proclamas, convocatorias a reunión, alertas de guerra o avisos del gobierno de la República de Zueste. Se guardan en este navegador y puedes exportarlos o abrir cada uno como pergamino imprimible en PDF.</p>
+        </div>
+        <div class="hero-actions" style="gap: 0.5rem;">
+          <button type="button" class="btn btn-ghost" id="ann-export-btn" style="padding: 0.45rem 0.85rem; font-size: 0.8rem;">Exportar JSON</button>
+          <label class="btn btn-ghost" style="padding: 0.45rem 0.85rem; font-size: 0.8rem; cursor: pointer;">
+            Importar JSON
+            <input type="file" id="ann-import-input" accept="application/json,.json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="announcements-layout">
+        <!-- Formulario para publicar anuncio -->
+        <aside class="tool-card ann-composer">
+          <h3 id="ann-form-heading">Publicar Nuevo Anuncio</h3>
+          <p class="tool-subtitle">Redacta el comunicado en tono oficial para la ciudadanía y ministros de Zueste.</p>
+
+          <form class="tool-form" id="ann-form" style="border-top: none; padding-top: 0;">
+            <input type="hidden" id="ann-edit-id" value="" />
+            <div class="field">
+              <label for="ann-title">Título del anuncio</label>
+              <input type="text" id="ann-title" placeholder="Ej. Reunión obligatoria este sábado" maxlength="110" required />
+            </div>
+            <div class="field">
+              <label for="ann-type">Tipo de comunicado</label>
+              <select id="ann-type">
+                <option value="Comunicado Oficial">Comunicado Oficial</option>
+                <option value="Proclama Presidencial">Proclama Presidencial</option>
+                <option value="Alerta de Guerra">Alerta de Guerra</option>
+                <option value="Convocatoria a Reunión">Convocatoria a Reunión</option>
+                <option value="Decreto">Decreto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ann-priority">Prioridad</label>
+              <select id="ann-priority">
+                <option value="normal">Normal</option>
+                <option value="urgente">Urgente (Carmesí)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ann-author">Autoridad que firma</label>
+              <select id="ann-author">
+                <option value="Presi Zeus — Presidente de la República de Zueste">Presi Zeus — Presidente</option>
+                <option value="Juan Miguel Berrocal Pretel — Jefe de Protección del Presidente">Juan Miguel Berrocal Pretel — Jefe de Protección</option>
+                <option value="Salomón Sáez Salavarría — Ministro de Defensa Nacional">Salomón Sáez Salavarría — Ministro de Defensa</option>
+                <option value="Emilio David Pachón — Secretario Presidencial">Emilio David Pachón — Secretario Presidencial</option>
+                <option value="Juan Daniel Sariego López — Procurador General de la Nación">Juan Daniel Sariego López — Procurador General</option>
+                <option value="Jerónimo — Ministro de Justicia">Jerónimo — Ministro de Justicia</option>
+                <option value="Gobierno Nacional de la República de Zueste">Gobierno Nacional de Zueste</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ann-body">Contenido del anuncio</label>
+              <textarea id="ann-body" rows="5" placeholder="Escribe aquí el mensaje completo, horarios, órdenes o disposiciones..." required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="ann-date">Fecha / vigencia</label>
+                <input type="text" id="ann-date" placeholder="Ej. Hoy 4–6:30 p.m." />
+              </div>
+              <div class="field" style="display: flex; align-items: flex-end;">
+                <label class="ann-pin-check">
+                  <input type="checkbox" id="ann-pinned" />
+                  <span>Fijar en Inicio</span>
+                </label>
+              </div>
+            </div>
+            <div class="hero-actions" style="gap: 0.5rem;">
+              <button type="submit" class="btn btn-crimson" id="ann-submit-btn" style="flex: 1;">Publicar anuncio oficial</button>
+              <button type="button" class="btn btn-ghost" id="ann-cancel-edit" hidden>Cancelar</button>
+            </div>
+            <p class="ann-storage-note">Nota: Esta versión web guarda los anuncios en este navegador (<code>localStorage</code>). Para compartirlos entre varios celulares o PCs, usa <strong>Exportar / Importar JSON</strong> o pídenos conectar una base de datos cuando hagamos la app.</p>
+          </form>
+        </aside>
+
+        <!-- Lista de anuncios publicados -->
+        <div class="ann-board">
+          <div class="controls-bar" style="margin-bottom: 1rem;">
+            <div class="controls-row">
+              <input type="search" id="ann-search" class="search-input" placeholder="Buscar anuncio por título, texto o autoridad..." aria-label="Buscar anuncios" />
+            </div>
+            <div class="filter-pills" id="ann-filters" aria-label="Filtrar anuncios por tipo">
+              <button type="button" class="filter-pill active" data-ann-filter="todos">Todos</button>
+              <button type="button" class="filter-pill" data-ann-filter="urgente">Urgentes</button>
+              <button type="button" class="filter-pill" data-ann-filter="Alerta de Guerra">Alertas de Guerra</button>
+              <button type="button" class="filter-pill" data-ann-filter="Convocatoria a Reunión">Convocatorias</button>
+              <button type="button" class="filter-pill" data-ann-filter="Proclama Presidencial">Proclamas</button>
+              <button type="button" class="filter-pill" data-ann-filter="Comunicado Oficial">Comunicados</button>
+              <button type="button" class="filter-pill" data-ann-filter="Decreto">Decretos</button>
+            </div>
+          </div>
+
+          <div class="articles-count" id="ann-count"></div>
+          <div class="announcements-list" id="announcements-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GOBIERNO ========== -->
+    <section class="view-panel" id="view-gobierno" aria-labelledby="gov-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="gov-heading">Gobierno y Funcionarios Establecidos</h2>
+          <p>Estructura ejecutiva, de defensa, justicia, control y protección presidencial de la República Soberana e Indivisible de Zueste.</p>
+        </div>
+      </div>
+      <div class="gov-grid" id="gov-grid"></div>
+    </section>
+
+    <!-- ========== CONSTITUCIÓN ========== -->
+    <section class="view-panel" id="view-constitucion" aria-labelledby="const-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="const-heading">Constitución Política Suprema</h2>
+          <p>Carta Magna de cumplimiento ineludible. Filtre por tema, busque cualquier disposición o alterne entre los 26 artículos oficiales y las 28 disposiciones con reformas.</p>
+        </div>
+        <a href="./assets/constitucion-oficial-zueste.pdf" target="_blank" rel="noopener" class="btn btn-navy" style="padding: 0.5rem 0.95rem; font-size: 0.82rem; text-decoration: none;">Ver / Descargar PDF oficial</a>
+      </div>
+
+      <div class="constitution-parchment">
+        <h3 id="const-title"></h3>
+        <p class="constitution-motto" id="const-motto"></p>
+        <p class="constitution-preamble" id="const-preamble"></p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-row">
+          <input type="search" id="article-search" class="search-input" placeholder="Buscar artículo, regla o sanción (ej. migajas, Roblox, gato, Peso Suestiano, culito)..." aria-label="Buscar artículos constitucionales" />
+          <div class="toggle-switch" role="group" aria-label="Versión constitucional">
+            <button type="button" class="toggle-btn active" data-version="28">28 (con reformas)</button>
+            <button type="button" class="toggle-btn" data-version="26">26 artículos</button>
+          </div>
+        </div>
+        <div class="filter-pills" id="article-filters" aria-label="Filtros por categoría">
+          <button type="button" class="filter-pill active" data-cat="todos">Todos</button>
+          <button type="button" class="filter-pill" data-cat="estado">Estado y Gobierno</button>
+          <button type="button" class="filter-pill" data-cat="juegos">Juegos y Recreación</button>
+          <button type="button" class="filter-pill" data-cat="orden">Orden y Convivencia</button>
+          <button type="button" class="filter-pill" data-cat="economia">Economía</button>
+          <button type="button" class="filter-pill" data-cat="prision">Prisión (8 meses)</button>
+          <button type="button" class="filter-pill" data-cat="sancion_zeus">Sanción Presi Zeus (9 días)</button>
+          <button type="button" class="filter-pill" data-cat="reforma">Reformas Constituyentes</button>
+        </div>
+      </div>
+
+      <div class="articles-count" id="articles-count"></div>
+      <div class="articles-list" id="articles-list"></div>
+
+      <div class="signatures-block">
+        <h4>Título II · De la Vigencia y Aplicación</h4>
+        <p class="vigencia-text" id="const-vigencia"></p>
+        <figure style="margin: 0 auto 1.4rem; max-width: 620px; text-align: center;">
+          <img src="./assets/firmas-constitucion.png" alt="Firmas manuscritas originales de la Constitución Política Suprema de la República de Zueste" style="width: 100%; border-radius: 8px; border: 1.5px solid var(--gold-500); box-shadow: 0 8px 22px rgba(10, 18, 32, 0.12); background: #fbf8f0;" />
+          <figcaption style="font-size: 0.76rem; color: var(--ink-500); margin-top: 0.45rem; font-style: italic;">Copia digital de las firmas manuscritas originales del PDF oficial de la Constitución.</figcaption>
+        </figure>
+        <div class="signatures-grid" id="const-signatures"></div>
+      </div>
+    </section>
+
+    <!-- ========== DOCUMENTOS ========== -->
+    <section class="view-panel" id="view-documentos" aria-labelledby="docs-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="docs-heading">Comunicados, Cartas y Decretos Oficiales</h2>
+          <p>Archivo documental en formato pergamino con sello oficial. Incluye el nuevo Decreto Ministerial para la creación del Himno en Tiempos de Guerra. Puede imprimir o guardar en PDF cualquier documento.</p>
+        </div>
+      </div>
+      <div class="docs-grid" id="docs-grid"></div>
+    </section>
+
+    <!-- ========== HIMNO ========== -->
+    <section class="view-panel" id="view-himno" aria-labelledby="hymn-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="hymn-heading">Himno Nacional de Guerra</h2>
+          <p>«El último estandarte» — reproducción solemne continua en toda la web y app.</p>
+        </div>
+      </div>
+
+      <div class="hymn-layout">
+        <aside class="hymn-card">
+          <img src="./assets/himno-cover.jpg" alt="Portada oficial de El último estandarte — álbum Crónicas de invierno" class="hymn-cover" />
+          <div class="hymn-album">Álbum: Crónicas de invierno</div>
+          <h3 class="hymn-title">El último estandarte</h3>
+          <div class="hymn-tags">
+            <span class="hymn-tag">Dark Folk / Martial Dirge</span>
+            <span class="hymn-tag">60 BPM</span>
+            <span class="hymn-tag">2:40 min</span>
+            <span class="hymn-tag">Lyria 3</span>
+          </div>
+
+          <button type="button" class="btn btn-gold" id="hymn-big-play" style="width: 100%;">Reproducir Himno</button>
+
+          <div class="hymn-upload-box">
+            <strong>Fuente de audio actual: <span id="audio-source-label">Síntesis ceremonial (temporal)</span></strong>
+            <span id="audio-source-desc">
+              Mientras exportas el archivo original de Lyria 3, puedes reproducir aquí la marcha fúnebre instrumental de respaldo a 60 BPM. Cuando tengas tu <code>.mp3</code> o <code>.wav</code>, cárgalo aquí y quedará guardado en tu dispositivo.
+            </span>
+            <div class="hymn-upload-actions">
+              <label class="btn btn-outline-light" style="padding: 0.42rem 0.75rem; font-size: 0.78rem; cursor: pointer;">
+                Cargar MP3 / WAV
+                <input type="file" id="audio-file-input" accept="audio/*" hidden />
+              </label>
+              <button type="button" class="btn btn-outline-light" id="audio-clear-btn" style="padding: 0.42rem 0.75rem; font-size: 0.78rem;" hidden>Volver a respaldo</button>
+            </div>
+          </div>
+
+          <dl class="hymn-meta-list">
+            <div>
+              <dt>Ambiente y propósito</dt>
+              <dd id="hymn-mood"></dd>
+            </div>
+            <div>
+              <dt>Uso constitucional</dt>
+              <dd id="hymn-use"></dd>
+            </div>
+            <div>
+              <dt>Instrumentación y voz</dt>
+              <dd id="hymn-inst"></dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="lyrics-panel">
+          <h3>Letra completa y estructura temporal</h3>
+          <p class="lyrics-hint">Haz clic en cualquier estrofa para saltar directamente a ese momento del himno.</p>
+          <div id="lyrics-sections"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HERRAMIENTAS ========== -->
+    <section class="view-panel" id="view-herramientas" aria-labelledby="tools-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="tools-heading">Herramientas Ciudadanas</h2>
+          <p>Utilidades prácticas para las reuniones de la República de Zueste. Todos los registros se guardan automáticamente en este dispositivo.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Banco del Peso Suestiano -->
+        <section class="tool-card" aria-labelledby="peso-heading">
+          <h3 id="peso-heading">Banco del Peso Suestiano</h3>
+          <p class="tool-subtitle">Tarifas oficiales del Artículo 23° y registro de movimientos por ciudadano (el sistema bimonetario opera junto al Peso Colombiano).</p>
+
+          <div class="rate-list" id="peso-rates"></div>
+
+          <form class="tool-form" id="peso-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="peso-citizen">Ciudadano</label>
+                <input type="text" id="peso-citizen" placeholder="Ej. Presi Zeus, Emilio..." required />
+              </div>
+              <div class="field">
+                <label for="peso-type">Movimiento</label>
+                <select id="peso-type">
+                  <option value="ingreso">Sumar (+) Pesos Suestianos</option>
+                  <option value="pago">Pagar / Descontar (−)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="peso-amount">Monto ($S)</label>
+                <input type="number" id="peso-amount" min="1" step="100" value="2000" required />
+              </div>
+              <div class="field">
+                <label for="peso-concept">Concepto / Tarifa</label>
+                <input type="text" id="peso-concept" placeholder="Ej. Indulto por tardanza" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-navy">Registrar movimiento</button>
+          </form>
+
+          <div class="wallet-balances" id="peso-balances"></div>
+          <div class="ledger-list" id="peso-ledger"></div>
+        </section>
+
+        <!-- Libro de Delitos y Sanciones -->
+        <section class="tool-card" aria-labelledby="delitos-heading">
+          <h3 id="delitos-heading">Libro de Delitos y Sanciones</h3>
+          <p class="tool-subtitle">Registra infracciones durante las reuniones. Al elegir el artículo se asigna automáticamente su condena constitucional.</p>
+
+          <form class="tool-form" id="crime-form" style="border-top: none; padding-top: 0;">
+            <div class="form-row">
+              <div class="field">
+                <label for="crime-citizen">Ciudadano infractor</label>
+                <input type="text" id="crime-citizen" placeholder="Nombre del ciudadano" required />
+              </div>
+              <div class="field">
+                <label for="crime-article">Artículo / Reforma infringida</label>
+                <select id="crime-article" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="crime-note">Observación oficial (opcional)</label>
+              <input type="text" id="crime-note" placeholder="Ej. Comió migajas de pan en plena reunión" />
+            </div>
+            <div class="article-penalty" id="crime-preview" style="margin-top: 0;">
+              <strong>Condena constitucional asignada</strong>
+              <span id="crime-preview-text">Selecciona un artículo para ver la sanción.</span>
+            </div>
+            <button type="submit" class="btn btn-crimson">Imponer delito oficial</button>
+          </form>
+
+          <div class="ledger-list" id="crime-ledger"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>República Soberana e Indivisible de Zueste</strong> · «Orden, Pulcritud y Obediencia Inmediata al Llamado Presidencial» · Portal PWA para uso del gobierno y ciudadanos de Zueste.</p>
+  </footer>
+
+  <!-- Modal visor de documento oficial en pergamino -->
+  <div class="modal-backdrop" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title">
+    <div class="modal-shell">
+      <div class="modal-toolbar">
+        <div class="modal-toolbar-actions">
+          <div class="toggle-switch" id="doc-version-switch" hidden>
+            <button type="button" class="toggle-btn active" data-doc-mode="pergamino">Versión Pergamino</button>
+            <button type="button" class="toggle-btn" data-doc-mode="extensa">Versión Extensa</button>
+          </div>
+        </div>
+        <div class="modal-toolbar-actions">
+          <button type="button" class="btn btn-gold" id="modal-print-btn" style="padding: 0.42rem 0.85rem; font-size: 0.8rem;">Imprimir / PDF</button>
+          <button type="button" class="btn btn-outline-light" id="modal-close-btn" style="padding: 0.42rem 0.85rem; font-size: 0.8rem;">Cerrar</button>
+        </div>
+      </div>
+
+      <article class="parchment-sheet" id="parchment-sheet">
+        <header class="sheet-header">
+          <img src="./assets/escudo-zueste.jpg" alt="Escudo de Zueste" class="sheet-crest" />
+          <div class="sheet-republic">REPÚBLICA DE ZUESTE</div>
+          <div class="sheet-entity" id="modal-doc-entity"></div>
+          <h3 class="sheet-title" id="modal-doc-title"></h3>
+          <div class="sheet-date" id="modal-doc-date"></div>
+        </header>
+
+        <div class="sheet-meta" id="modal-doc-meta"></div>
+        <div class="sheet-body" id="modal-doc-body"></div>
+
+        <footer class="sheet-footer">
+          <div class="sheet-signature">
+            <div class="sheet-sig-cursive" id="modal-doc-sig-name"></div>
+            <div class="sheet-sig-role" id="modal-doc-sig-cargo"></div>
+          </div>
+          <div class="gold-wax-seal" aria-hidden="true">SELLO<br />OFICIAL<br />ZUESTE</div>
+        </footer>
+
+        <div class="sheet-cc" id="modal-doc-cc"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Reproductor fijo inferior (funciona en todas las secciones) -->
+  <aside class="player-bar" aria-label="Reproductor del Himno Nacional de Guerra">
+    <div class="player-inner">
+      <button type="button" class="player-track" data-nav="himno" title="Ver letra y detalles del Himno">
+        <img src="./assets/himno-cover.jpg" alt="Portada" class="player-thumb" />
+        <div class="player-info">
+          <div class="player-title">El último estandarte</div>
+          <div class="player-sub" id="player-sub-label">Himno de Guerra · Respaldo 60 BPM</div>
+        </div>
+      </button>
+
+      <div class="player-center">
+        <div class="player-buttons">
+          <button type="button" class="p-btn" id="p-prev" title="Reiniciar / Estrofa anterior" aria-label="Estrofa anterior">⏮</button>
+          <button type="button" class="p-btn p-btn-play" id="p-play" title="Reproducir o pausar" aria-label="Reproducir o pausar">▶</button>
+          <button type="button" class="p-btn" id="p-next" title="Siguiente estrofa" aria-label="Siguiente estrofa">⏭</button>
+          <button type="button" class="p-btn" id="p-loop" title="Repetir himno" aria-label="Repetir himno">↻</button>
+        </div>
+        <div class="player-progress">
+          <span id="p-time-cur">0:00</span>
+          <input type="range" id="p-seek" class="player-range" min="0" max="160" value="0" step="0.5" aria-label="Progreso del himno" />
+          <span id="p-time-dur">2:40</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button type="button" class="p-btn" id="p-mute" title="Silenciar" aria-label="Silenciar">🔊</button>
+        <input type="range" id="p-volume" class="player-volume" min="0" max="1" step="0.05" value="0.75" aria-label="Volumen" />
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
