@@ -209,6 +209,28 @@
     if (!state.vuAnalyser) pulseRxVuOnly();
   }, 150);
 
+  function resumeAllRemoteAudio() {
+    document.querySelectorAll('#remote-audios audio').forEach((el) => {
+      if (el.paused) el.play().catch(() => {});
+    });
+  }
+
+  function replaceTrackOnActiveCalls(stream) {
+    const newTrack = stream && stream.getAudioTracks ? stream.getAudioTracks()[0] : null;
+    if (!newTrack) return;
+
+    const applyToCall = (callObj) => {
+      if (!callObj || !callObj.peerConnection) return;
+      const sender = callObj.peerConnection.getSenders().find((s) => s.track && s.track.kind === 'audio');
+      if (sender) {
+        sender.replaceTrack(newTrack).catch(() => {});
+      }
+    };
+
+    state.peers.forEach((p) => applyToCall(p.call));
+    applyToCall(state.directCall);
+  }
+
   /* ---------- Micrófono y Filtro de Voz Walkie-Talkie ---------- */
   async function ensureMicrophone() {
     if (state.txStream) return state.txStream;
@@ -225,12 +247,14 @@
         }
       });
       state.rawMicStream = raw;
-      raw.getAudioTracks().forEach((t) => { t.enabled = state.isTransmitting || state.openCallMode; });
+      raw.getAudioTracks().forEach((t) => { t.enabled = state.isTransmitting || state.openCallMode || !!state.directCall; });
 
       // Crear pista procesada con filtro de radio opcional
       state.txStream = buildProcessedStream(raw);
-      setTxTrackEnabled(state.isTransmitting || state.openCallMode);
+      setTxTrackEnabled(state.isTransmitting || state.openCallMode || !!state.directCall);
+      replaceTrackOnActiveCalls(state.txStream);
       startVuLoop(raw);
+      addLog('', 'Micrófono conectado y listo para transmitir.', 'sys');
       return state.txStream;
     } catch {
       showToast('Sin permiso de micrófono: estás en modo solo escucha.');
@@ -288,14 +312,8 @@
     setTxTrackEnabled(state.isTransmitting || state.openCallMode || !!state.directCall);
 
     // Reemplazar pista en llamadas WebRTC activas
-    const newTrack = state.txStream.getAudioTracks()[0];
-    if (newTrack && oldStream !== state.txStream) {
-      state.peers.forEach((p) => {
-        if (p.call && p.call.peerConnection) {
-          const sender = p.call.peerConnection.getSenders().find((s) => s.track && s.track.kind === 'audio');
-          if (sender) sender.replaceTrack(newTrack).catch(() => {});
-        }
-      });
+    if (oldStream !== state.txStream) {
+      replaceTrackOnActiveCalls(state.txStream);
     }
   }
 
@@ -412,9 +430,20 @@
   /* ---------- Push-to-Talk & Llamada Abierta ---------- */
   async function startTransmit() {
     if (state.openCallMode || state.isTransmitting) return;
+    state.pttWanted = true;
     sfx.unlock();
+    resumeAllRemoteAudio();
+    const hadMic = !!state.txStream;
     const stream = await ensureMicrophone();
-    if (!stream) return;
+    if (!stream) {
+      state.pttWanted = false;
+      return;
+    }
+    if (!hadMic && !state.pttWanted) {
+      showToast('Micrófono listo. Ahora mantén presionado para hablar.');
+      return;
+    }
+    if (!state.pttWanted) return;
 
     state.isTransmitting = true;
     setTxTrackEnabled(true);
@@ -424,6 +453,7 @@
   }
 
   function stopTransmit() {
+    state.pttWanted = false;
     if (!state.isTransmitting) return;
     state.isTransmitting = false;
     if (!state.openCallMode && !state.directCall) setTxTrackEnabled(false);
@@ -736,7 +766,13 @@
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       const ctx = state.micFilterCtx || new AudioCtx();
       state.micFilterCtx = ctx;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      gain.gain.value = 0;
       const dst = ctx.createMediaStreamDestination();
+      osc.connect(gain);
+      gain.connect(dst);
+      osc.start();
       return dst.stream;
     } catch {
       return null;
@@ -997,6 +1033,9 @@
 
     sfx.unlock();
     sfx.channelSwitch();
+    resumeAllRemoteAudio();
+    // Solicita el micrófono al encender la radio (queda silenciado hasta presionar PTT)
+    ensureMicrophone();
     initDirectPeer();
 
     // Leer canal inicial si viene por URL ?canal=...
