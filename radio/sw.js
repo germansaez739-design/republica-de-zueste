@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radio-zueste-v2';
+const CACHE_NAME = 'radio-zueste-v3';
 const ASSETS = [
   './',
   './index.html',
