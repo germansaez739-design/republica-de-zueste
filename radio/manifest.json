@@ -1,0 +1,27 @@
+{
+  "name": "Radio Zueste — Comunicador Táctico",
+  "short_name": "Radio Zueste",
+  "description": "Walkie-talkie y llamadas de voz sin número de teléfono para los ciudadanos y ministros de la República Soberana e Indivisible de Zueste.",
+  "lang": "es-CO",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#09111f",
+  "theme_color": "#09111f",
+  "categories": ["social", "communication", "entertainment"],
+  "icons": [
+    {
+      "src": "../assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

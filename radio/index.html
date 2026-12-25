@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09111f" />
+  <meta name="description" content="Radio Zueste: aplicación tipo walkie-talkie y llamadas de voz sin número de teléfono para los ciudadanos y ministros de la República de Zueste." />
+  <title>Radio Zueste — Walkie-Talkie y Llamadas Sin Número</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="../assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <img src="../assets/escudo-zueste.jpg" alt="Escudo Oficial de Zueste" class="brand-shield" />
+        <div>
+          <div class="brand-name">RADIO ZUESTE</div>
+          <div class="brand-sub">Walkie-Talkie · Sin Número</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="chip-btn gold" id="install-radio-btn" hidden>Instalar App</button>
+        <button type="button" class="chip-btn" id="share-btn">Invitar</button>
+        <a href="../index.html" class="chip-btn">Portal Web</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ========== UNIDAD DE RADIO PRINCIPAL ========== -->
+    <section class="radio-unit" aria-label="Transmisor táctico Radio Zueste">
+      <div class="radio-top-grille">
+        <div class="grille-slots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="led-cluster">
+          <div class="led-item"><span class="led-dot pwr" id="led-pwr"></span><span>PWR</span></div>
+          <div class="led-item"><span class="led-dot rx" id="led-rx"></span><span>RX</span></div>
+          <div class="led-item"><span class="led-dot tx" id="led-tx"></span><span>TX</span></div>
+        </div>
+      </div>
+
+      <!-- Pantalla LCD -->
+      <div class="lcd-screen" id="lcd-screen">
+        <div class="lcd-row-top">
+          <span id="lcd-conn-badge">DESCONECTADO</span>
+          <span id="lcd-mode-badge">MODO RADIO (PTT)</span>
+        </div>
+        <div class="lcd-freq-row">
+          <span class="lcd-freq" id="lcd-freq">146.520</span>
+          <span class="lcd-unit">MHz</span>
+        </div>
+        <div class="lcd-channel-name" id="lcd-ch-name">CH-01 · Mando Presidencial</div>
+        <div class="lcd-status-line">
+          <span id="lcd-activity">En espera de señal…</span>
+          <span id="lcd-online-num">0 EN LÍNEA</span>
+        </div>
+        <div class="vu-bars" id="vu-bars" aria-hidden="true"></div>
+      </div>
+
+      <!-- Mi Indicativo -->
+      <div class="my-identity">
+        <div>
+          <strong id="my-alias-display">Sin indicativo</strong>
+          <small id="my-code-display">Código directo: ZST-000</small>
+        </div>
+        <button type="button" class="btn-ghost" id="edit-identity-btn" style="padding: 0.35rem 0.65rem; font-size: 0.74rem;">Cambiar</button>
+      </div>
+
+      <!-- Selector de Canales Nacionales -->
+      <div class="channel-strip" id="channel-strip">
+        <button type="button" class="ch-btn active" data-ch="ch1">
+          <span class="ch-num">CH-01 · 146.520</span>
+          <span class="ch-name">Mando Presidencial</span>
+        </button>
+        <button type="button" class="ch-btn" data-ch="ch2">
+          <span class="ch-num">CH-02 · 148.900</span>
+          <span class="ch-name">Guerra vs Perros</span>
+        </button>
+        <button type="button" class="ch-btn" data-ch="ch3">
+          <span class="ch-num">CH-03 · 151.400</span>
+          <span class="ch-name">Reuniones Generales</span>
+        </button>
+        <button type="button" class="ch-btn" data-ch="ch4">
+          <span class="ch-num">CH-04 · 155.000</span>
+          <span class="ch-name">Juegos Roblox/MC</span>
+        </button>
+      </div>
+
+      <div class="custom-freq-row">
+        <input type="text" id="custom-freq-input" placeholder="Frecuencia privada (ej. GATO)" maxlength="16" aria-label="Código de frecuencia privada" />
+        <button type="button" class="btn-gold" id="custom-freq-btn">Sintonizar</button>
+      </div>
+
+      <!-- Botón Gigante Push-to-Talk -->
+      <div class="ptt-stage">
+        <div class="ptt-ring" id="ptt-ring">
+          <button type="button" class="ptt-btn" id="ptt-btn" aria-label="Mantén presionado para hablar">
+            <span class="ptt-icon" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </span>
+            <span class="ptt-label" id="ptt-label">MANTÉN<br />PARA HABLAR</span>
+            <span class="ptt-sub" id="ptt-sub">o tecla Espacio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controles secundarios -->
+      <div class="radio-controls">
+        <button type="button" class="ctrl-btn" id="toggle-open-call">
+          <span>Llamada</span>
+          <small id="open-call-state">Apagada</small>
+        </button>
+        <button type="button" class="ctrl-btn active" id="toggle-fx">
+          <span>Efecto Radio</span>
+          <small id="fx-state">Activo</small>
+        </button>
+        <button type="button" class="ctrl-btn" id="test-radio-btn">
+          <span>Probar</span>
+          <small id="test-state">Eco local</small>
+        </button>
+      </div>
+
+      <div class="volume-row">
+        <span>Volumen</span>
+        <input type="range" id="rx-volume" min="0" max="1" step="0.05" value="0.95" aria-label="Volumen del altavoz" />
+        <button type="button" class="btn-ghost" id="toggle-sfx-btn" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;">Beeps: ON</button>
+      </div>
+    </section>
+
+    <!-- ========== COLUMNA LATERAL: AMIGOS, LLAMADA Y BITÁCORA ========== -->
+    <div class="side-stack">
+      <section class="panel-card" aria-labelledby="peers-heading">
+        <div class="panel-head">
+          <h2 id="peers-heading">Radios en este Canal</h2>
+          <span class="badge-count" id="peers-count">0 otros</span>
+        </div>
+
+        <div class="peers-list" id="peers-list">
+          <div class="peer-empty">
+            Aún no hay otros amigos en esta frecuencia.<br />
+            Toca <strong>«Invitar»</strong> arriba para enviarles el enlace directo por WhatsApp.
+          </div>
+        </div>
+
+        <form class="dial-row" id="direct-dial-form">
+          <input type="text" id="direct-code-input" placeholder="Llamar por código (ej. ZST-482)" maxlength="12" aria-label="Código de radio para llamada directa" />
+          <button type="submit" class="btn-gold">Llamar 1 a 1</button>
+        </form>
+      </section>
+
+      <section class="panel-card" aria-labelledby="log-heading">
+        <div class="panel-head">
+          <h2 id="log-heading">Bitácora y Mensajes de Radio</h2>
+          <button type="button" class="btn-ghost" id="clear-log-btn" style="padding: 0.2rem 0.55rem; font-size: 0.7rem;">Limpiar</button>
+        </div>
+
+        <div class="quick-msgs" id="quick-msgs">
+          <button type="button" class="qmsg-btn" data-qmsg="10-4 Copiado">10-4 Copiado</button>
+          <button type="button" class="qmsg-btn" data-qmsg="Cambio y fuera">Cambio y fuera</button>
+          <button type="button" class="qmsg-btn" data-qmsg="¡Reunión nacional ya!">¡Reunión ya!</button>
+          <button type="button" class="qmsg-btn" data-qmsg="Alerta de perro detectado">Alerta de perro</button>
+          <button type="button" class="qmsg-btn" data-qmsg="¿Dónde están?">¿Dónde están?</button>
+        </div>
+
+        <div class="radio-log" id="radio-log" aria-live="polite"></div>
+
+        <form class="msg-form" id="msg-form">
+          <input type="text" id="msg-input" placeholder="Enviar mensaje rápido al canal…" maxlength="180" aria-label="Mensaje de radio" />
+          <button type="submit" class="btn-gold">Enviar</button>
+        </form>
+      </section>
+
+      <section class="panel-card tips-box">
+        <strong>Cómo usar Radio Zueste con tus amigos:</strong><br />
+        1. Cada uno abre el enlace, elige su <strong>nombre/indicativo</strong> y toca el mismo canal (ej. <em>CH-03</em>). <strong>No se necesita número ni cuenta.</strong><br />
+        2. Mantén presionado el botón grande para hablar (suelta para que suene el <em>roger beep</em>), o activa <strong>Llamada</strong> para hablar manos libres.<br />
+        3. Para llamada privada 1 a 1, toca <strong>Llamar</strong> junto a un amigo o marca su código <code>ZST-XXX</code> (incluso si está en otro canal).<br />
+        4. En celular, abre el menú del navegador y elige <strong>«Instalar app» / «Agregar a pantalla de inicio»</strong> para tenerla como app propia.
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de Identidad / Indicativo (sin teléfono) -->
+  <div class="modal-overlay open" id="identity-modal" role="dialog" aria-modal="true" aria-labelledby="id-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <img src="../assets/escudo-zueste.jpg" alt="Escudo de Zueste" class="modal-shield" />
+        <h2 id="id-title">Activar Radio Zueste</h2>
+        <p>Elige tu indicativo oficial. No necesitas número de teléfono, correo ni contraseña.</p>
+      </div>
+
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-alias="Presi Zeus" data-role="Presidente">
+          <strong>Presi Zeus</strong>Presidente
+        </button>
+        <button type="button" class="preset-btn" data-alias="Juan Miguel" data-role="Jefe de Protección">
+          <strong>Juan Miguel</strong>Jefe de Protección
+        </button>
+        <button type="button" class="preset-btn" data-alias="Salomón" data-role="Ministro de Defensa">
+          <strong>Salomón</strong>Ministro de Defensa
+        </button>
+        <button type="button" class="preset-btn" data-alias="Emilio" data-role="Secretario Presidencial">
+          <strong>Emilio</strong>Secretario Presidencial
+        </button>
+        <button type="button" class="preset-btn" data-alias="Juan Daniel" data-role="Procurador General">
+          <strong>Juan Daniel</strong>Procurador General
+        </button>
+        <button type="button" class="preset-btn" data-alias="Jerónimo" data-role="Ministro de Justicia">
+          <strong>Jerónimo</strong>Ministro de Justicia
+        </button>
+      </div>
+
+      <form id="identity-form">
+        <div class="field-stack">
+          <div>
+            <label for="alias-input">Tu nombre o indicativo</label>
+            <input type="text" id="alias-input" placeholder="Ej. Presi Zeus o tu apodo" maxlength="24" required />
+          </div>
+          <div>
+            <label for="role-input">Cargo (opcional)</label>
+            <input type="text" id="role-input" placeholder="Ej. Ciudadano de Zueste" maxlength="32" />
+          </div>
+        </div>
+        <button type="submit" class="btn-gold" style="width: 100%; padding: 0.72rem; font-size: 0.92rem;">Encender Radio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Llamada Directa 1 a 1 -->
+  <div class="modal-overlay" id="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-peer-name">
+    <div class="modal-card" style="text-align: center;">
+      <div class="call-avatar" id="call-avatar">Z</div>
+      <h2 id="call-peer-name" style="font-family: var(--font-display); color: var(--gold-300); margin: 0 0 0.2rem;">Llamada</h2>
+      <p id="call-status-text" style="color: var(--ink-muted); margin: 0;">Conectando…</p>
+      <div class="call-timer" id="call-timer">00:00</div>
+      <div class="call-actions" id="call-actions">
+        <button type="button" class="btn-answer" id="call-answer-btn" hidden>Contestar</button>
+        <button type="button" class="btn-ghost" id="call-mute-btn" hidden>Silenciar</button>
+        <button type="button" class="btn-hangup" id="call-hangup-btn">Colgar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor oculto para streams de audio remotos -->
+  <div id="remote-audios" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./peerjs.min.js"></script>
+  <script src="./sfx.js"></script>
+  <script src="./radio.js"></script>
+</body>
+</html>
